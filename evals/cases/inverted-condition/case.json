@@ -1,0 +1,9 @@
+{
+  "issue": "is_adult returns True for minors",
+  "scripted_patch": {
+    "path": "age.py",
+    "old_snippet": "age < 18",
+    "new_snippet": "age >= 18",
+    "rationale": "inverted comparison"
+  }
+}

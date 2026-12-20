@@ -1,0 +1,9 @@
+{
+  "issue": "add() subtracts instead of adding",
+  "scripted_patch": {
+    "path": "calc.py",
+    "old_snippet": "return a - b",
+    "new_snippet": "return a + b",
+    "rationale": "wrong operator"
+  }
+}

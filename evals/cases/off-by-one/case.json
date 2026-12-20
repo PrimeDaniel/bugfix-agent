@@ -1,0 +1,9 @@
+{
+  "issue": "count_up_to excludes the final number",
+  "scripted_patch": {
+    "path": "counter.py",
+    "old_snippet": "range(n)",
+    "new_snippet": "range(n + 1)",
+    "rationale": "off by one"
+  }
+}
