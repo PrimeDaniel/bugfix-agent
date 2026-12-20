@@ -27,7 +27,7 @@ class PatchProposal:
     rationale: str = ""
 
     @classmethod
-    def from_dict(cls, data: dict) -> "PatchProposal":
+    def from_dict(cls, data: dict) -> PatchProposal:
         missing = [k for k in ("path", "old_snippet", "new_snippet") if k not in data]
         if missing:
             raise ValueError(f"patch proposal missing fields: {', '.join(missing)}")
@@ -52,10 +52,10 @@ class TestResult:
         return self.returncode == 0
 
     @property
-    def output_tail(self, limit: int = 4000) -> str:
+    def output_tail(self) -> str:
         """Last chunk of combined output; failures usually live at the end."""
         combined = (self.stdout + "\n" + self.stderr).strip()
-        return combined[-limit:]
+        return combined[-4000:]
 
 
 @dataclass

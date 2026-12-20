@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import shlex
 import subprocess
 import time
@@ -84,10 +85,14 @@ class WorkspaceTools:
         try:
             completed = subprocess.run(
                 shlex.split(command),
+                check=False,
                 cwd=self.root,
                 capture_output=True,
                 text=True,
                 timeout=timeout_seconds,
+                # A same-size patch within one second can otherwise be
+                # masked by stale .pyc files.
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
             )
             return TestResult(
                 command=command,

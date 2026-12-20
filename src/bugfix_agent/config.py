@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import os
-from dataclasses import dataclass
+import sys
+from dataclasses import dataclass, field
 
 
 @dataclass
@@ -12,10 +13,11 @@ class Settings:
     model: str = ""
     max_steps: int = 5
     test_timeout_seconds: int = 120
-    test_command: str = "python -m pytest -q"
+    test_command: str = field(
+        default_factory=lambda: f"{sys.executable} -m pytest -q")
 
     @classmethod
-    def from_env(cls) -> "Settings":
+    def from_env(cls) -> Settings:
         return cls(
             provider=os.environ.get("BUGFIX_PROVIDER", "anthropic"),
             model=os.environ.get("BUGFIX_MODEL", ""),
