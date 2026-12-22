@@ -8,6 +8,7 @@ number that belongs in the README.
 
 from __future__ import annotations
 
+import importlib.util
 import json
 import shutil
 import sys
@@ -37,6 +38,14 @@ def run_case(case_dir: Path) -> bool:
 
 
 def main() -> int:
+    if importlib.util.find_spec("pytest") is None:
+        print(
+            "pytest is not installed in this Python environment, and the eval "
+            "cases run their tests with it.\n"
+            'Install the dev dependencies first:  pip install -e ".[dev]"',
+            file=sys.stderr,
+        )
+        return 2
     cases = sorted(p for p in CASES_DIR.iterdir() if p.is_dir())
     results = {case.name: run_case(case) for case in cases}
     for name, passed in results.items():

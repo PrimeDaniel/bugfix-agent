@@ -69,9 +69,11 @@ bugfix-agent --repo /path/to/repo \
 ## Evaluation
 
 `evals/` contains seeded-bug cases and a runner that reports a pass rate, so
-changes to prompts or the loop can be measured instead of guessed:
+changes to prompts or the loop can be measured instead of guessed. The cases
+run their tests with pytest, which comes with the dev dependencies:
 
 ```bash
+pip install -e ".[dev]"
 python evals/run_evals.py
 ```
 
