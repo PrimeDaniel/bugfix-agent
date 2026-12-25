@@ -1,0 +1,9 @@
+{
+  "issue": "parse_int silently returns 0 for invalid input",
+  "scripted_patch": {
+    "path": "parsing.py",
+    "old_snippet": "    except ValueError:\n        return 0",
+    "new_snippet": "    except ValueError:\n        raise",
+    "rationale": "exception swallowed instead of propagated"
+  }
+}

@@ -68,13 +68,25 @@ bugfix-agent --repo /path/to/repo \
 
 ## Evaluation
 
-`evals/` contains seeded-bug cases and a runner that reports a pass rate, so
-changes to prompts or the loop can be measured instead of guessed. The cases
-run their tests with pytest, which comes with the dev dependencies:
+`evals/` contains 10 seeded-bug cases (wrong operator, off-by-one, inverted
+and boundary comparisons, mutable default argument, wrong dict key, missing
+`await`, integer division, case-sensitive string ordering, swallowed
+exception) and a runner that reports a pass rate, so changes to prompts or
+the loop can be measured instead of guessed. The cases run their tests with
+pytest, which comes with the dev dependencies:
 
 ```bash
 pip install -e ".[dev]"
 python evals/run_evals.py
+```
+
+With the default scripted client the suite passes 10/10 — that verifies the
+harness itself (loop, tools, reporting), not a model. To measure a real
+provider on the same cases:
+
+```bash
+export ANTHROPIC_API_KEY=...   # or OPENAI_API_KEY with --provider openai
+python evals/run_evals.py --provider anthropic
 ```
 
 ## Roadmap

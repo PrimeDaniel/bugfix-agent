@@ -1,0 +1,9 @@
+{
+  "issue": "display_name returns the username instead of the full name",
+  "scripted_patch": {
+    "path": "profile.py",
+    "old_snippet": "user['username']",
+    "new_snippet": "user['full_name']",
+    "rationale": "wrong dictionary key"
+  }
+}

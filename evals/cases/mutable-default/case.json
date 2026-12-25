@@ -1,0 +1,9 @@
+{
+  "issue": "add_item leaks items between calls",
+  "scripted_patch": {
+    "path": "cart.py",
+    "old_snippet": "def add_item(item, bucket=[]):\n    bucket.append(item)",
+    "new_snippet": "def add_item(item, bucket=None):\n    if bucket is None:\n        bucket = []\n    bucket.append(item)",
+    "rationale": "mutable default argument is shared across calls"
+  }
+}

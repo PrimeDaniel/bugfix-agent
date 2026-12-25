@@ -1,0 +1,9 @@
+{
+  "issue": "average truncates to a whole number",
+  "scripted_patch": {
+    "path": "stats.py",
+    "old_snippet": "total // count",
+    "new_snippet": "total / count",
+    "rationale": "floor division instead of true division"
+  }
+}

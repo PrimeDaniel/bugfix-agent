@@ -1,0 +1,9 @@
+{
+  "issue": "orders of exactly 100 do not qualify for free shipping",
+  "scripted_patch": {
+    "path": "shipping.py",
+    "old_snippet": "total > 100",
+    "new_snippet": "total >= 100",
+    "rationale": "boundary value excluded by strict comparison"
+  }
+}

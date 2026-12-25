@@ -1,0 +1,9 @@
+{
+  "issue": "get_value returns a coroutine instead of the fetched value",
+  "scripted_patch": {
+    "path": "service.py",
+    "old_snippet": "return fetch()",
+    "new_snippet": "return await fetch()",
+    "rationale": "missing await on async call"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "issue": "sort_names puts uppercase names before lowercase ones",
+  "scripted_patch": {
+    "path": "names.py",
+    "old_snippet": "sorted(names)",
+    "new_snippet": "sorted(names, key=str.lower)",
+    "rationale": "case-sensitive string ordering"
+  }
+}
